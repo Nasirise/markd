@@ -115,7 +115,14 @@
 <body>
 
 <nav class="nav">
-  <div class="logo">Markd<span class="orange">.</span></div>
+  <div class="logo">
+    <svg width="180" height="36" viewBox="0 0 400 80" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="8" width="8" height="56" rx="2" fill="#F97316"/>
+      <text x="24" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="52" font-weight="600" fill="#f0f0f0" letter-spacing="-2">Markd</text>
+      <text x="274" y="58" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="52" font-weight="600" fill="#F97316">.</text>
+      <text x="298" y="46" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="400" fill="#999" letter-spacing="0.05em">FRESH FOOD. MARKED DOWN.</text>
+    </svg>
+  </div>
   <div class="nav-links">
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
@@ -227,18 +234,28 @@
 </footer>
 
 <script>
-  function handleCustomer() {
+  async function handleCustomer() {
     const name = document.getElementById('customer-name').value.trim();
     const email = document.getElementById('customer-email').value.trim();
     if (!name || !email) { alert('Please fill in your name and email.'); return; }
+    await fetch('https://formspree.io/f/xykqjwzy', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email })
+    });
     document.getElementById('customer-toast').style.display = 'block';
     document.getElementById('customer-name').value = '';
     document.getElementById('customer-email').value = '';
   }
-  function handlePartner() {
+  async function handlePartner() {
     const name = document.getElementById('partner-name').value.trim();
     const email = document.getElementById('partner-email').value.trim();
     if (!name || !email) { alert('Please fill in your business name and email.'); return; }
+    await fetch('https://formspree.io/f/xeebkgoe', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email })
+    });
     document.getElementById('partner-toast').style.display = 'block';
     document.getElementById('partner-name').value = '';
     document.getElementById('partner-email').value = '';
