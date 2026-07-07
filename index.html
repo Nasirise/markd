@@ -7,20 +7,57 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #f0f0f0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #f0f0f0; overflow-x: hidden; }
     .orange { color: #F97316; }
+
+    /* ---------- animation primitives ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(249,115,22,0.35); }
+      50%      { box-shadow: 0 0 0 6px rgba(249,115,22,0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-4px); }
+    }
+
+    .load-in { opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
+    .load-in.d1 { animation-delay: 0.05s; }
+    .load-in.d2 { animation-delay: 0.18s; }
+    .load-in.d3 { animation-delay: 0.30s; }
+    .load-in.d4 { animation-delay: 0.42s; }
+    .load-in.d5 { animation-delay: 0.54s; }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .load-in, .reveal { animation: none !important; transition: none !important; opacity: 1 !important; transform: none !important; }
+      .hero-badge { animation: none !important; }
+      .feature-icon i { animation: none !important; }
+    }
+
     .btn-orange {
       background: #F97316; color: #fff; border: none; padding: 12px 28px;
       border-radius: 8px; font-size: 15px; font-weight: 500;
-      cursor: pointer; transition: background 0.2s;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
     }
-    .btn-orange:hover { background: #EA6C0A; }
+    .btn-orange:hover { background: #EA6C0A; transform: translateY(-1px); }
+    .btn-orange:active { transform: scale(0.97) translateY(0); }
     .btn-outline {
       background: transparent; color: #F97316; border: 1.5px solid #F97316;
       padding: 12px 28px; border-radius: 8px; font-size: 15px;
-      font-weight: 500; cursor: pointer; transition: all 0.2s;
+      font-weight: 500; cursor: pointer; transition: all 0.2s, transform 0.15s;
     }
-    .btn-outline:hover { background: #F97316; color: #fff; }
+    .btn-outline:hover { background: #F97316; color: #fff; transform: translateY(-1px); }
+    .btn-outline:active { transform: scale(0.97) translateY(0); }
     .nav {
       display: flex; align-items: center; justify-content: space-between;
       padding: 20px 32px; border-bottom: 0.5px solid #222;
@@ -29,8 +66,15 @@
     .nav-links { display: flex; gap: 24px; }
     .nav-links a {
       font-size: 14px; color: #999; text-decoration: none; cursor: pointer;
+      position: relative; padding-bottom: 2px;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: 0;
+      width: 0%; height: 1px; background: #F97316;
+      transition: width 0.25s ease;
     }
     .nav-links a:hover { color: #f0f0f0; }
+    .nav-links a:hover::after { width: 100%; }
     .hero {
       padding: 80px 32px 64px; text-align: center;
       border-bottom: 0.5px solid #222;
@@ -39,6 +83,7 @@
       display: inline-block; background: #1a0f00; color: #F97316;
       font-size: 12px; font-weight: 500; padding: 4px 14px;
       border-radius: 99px; margin-bottom: 24px; border: 0.5px solid #F97316;
+      animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards, badgePulse 2.4s ease-in-out 0.9s infinite;
     }
     .hero h1 {
       font-size: 48px; font-weight: 500; line-height: 1.1;
@@ -68,20 +113,33 @@
     .feature-card {
       background: #111; border: 0.5px solid #222;
       border-radius: 12px; padding: 24px 20px;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), border-color 0.3s, box-shadow 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: #F97316;
+      box-shadow: 0 12px 24px -12px rgba(249,115,22,0.35);
     }
     .feature-icon {
       width: 40px; height: 40px; background: #1a0f00;
       border-radius: 8px; display: flex; align-items: center;
       justify-content: center; margin-bottom: 16px;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
     }
+    .feature-card:hover .feature-icon { transform: scale(1.08) rotate(-4deg); }
     .feature-icon i { font-size: 20px; color: #F97316; }
     .feature-card h3 { font-size: 15px; font-weight: 500; margin-bottom: 8px; color: #f0f0f0; }
     .feature-card p { font-size: 13px; color: #999; line-height: 1.6; }
     .how-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px;
     }
-    .how-step { padding: 24px 20px; border-radius: 12px; background: #111; }
-    .step-num { font-size: 36px; font-weight: 500; color: #F97316; opacity: 0.25; margin-bottom: 8px; line-height: 1; }
+    .how-step {
+      padding: 24px 20px; border-radius: 12px; background: #111;
+      transition: transform 0.3s cubic-bezier(0.16,1,0.3,1);
+    }
+    .how-step:hover { transform: translateY(-5px); }
+    .step-num { font-size: 36px; font-weight: 500; color: #F97316; opacity: 0.25; margin-bottom: 8px; line-height: 1; transition: opacity 0.3s; }
+    .how-step:hover .step-num { opacity: 0.5; }
     .how-step h3 { font-size: 15px; font-weight: 500; margin-bottom: 8px; color: #f0f0f0; }
     .how-step p { font-size: 13px; color: #999; line-height: 1.6; }
     .signup-grid {
@@ -90,7 +148,9 @@
     .signup-card {
       border-radius: 12px; padding: 32px 28px;
       border: 0.5px solid #222; background: #111;
+      transition: border-color 0.3s, transform 0.3s cubic-bezier(0.16,1,0.3,1);
     }
+    .signup-card:hover { transform: translateY(-3px); }
     .signup-card.featured { border: 1.5px solid #F97316; }
     .signup-card h3 { font-size: 20px; font-weight: 500; margin-bottom: 8px; color: #f0f0f0; }
     .signup-card p { font-size: 14px; color: #999; margin-bottom: 24px; line-height: 1.6; }
@@ -99,12 +159,14 @@
       border: 0.5px solid #333; border-radius: 8px;
       background: #1a1a1a; color: #f0f0f0;
       margin-bottom: 12px; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .input-field:focus { border-color: #F97316; }
+    .input-field:focus { border-color: #F97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.15); }
     .toast {
       display: none; background: #F97316; color: #fff;
       padding: 12px 20px; border-radius: 8px;
       font-size: 14px; margin-top: 12px; text-align: center;
+      animation: fadeUp 0.4s cubic-bezier(0.16,1,0.3,1) forwards;
     }
     .footer {
       padding: 32px; text-align: center;
@@ -131,20 +193,20 @@
 </nav>
 
 <section class="hero">
-  <div class="hero-badge">Now live in Atlanta</div>
-  <h1>Fresh food.<br><span class="orange">Marked down.</span></h1>
-  <p>Markd connects you with restaurants, bakeries, and cafes selling surplus food at up to 50% off — before it goes to waste.</p>
-  <div class="cta-group">
+  <div class="hero-badge load-in d1">Now live in Atlanta</div>
+  <h1 class="load-in d2">Fresh food.<br><span class="orange">Marked down.</span></h1>
+  <p class="load-in d3">Markd connects you with restaurants, bakeries, and cafes selling surplus food at up to 50% off — before it goes to waste.</p>
+  <div class="cta-group load-in d4">
     <button class="btn-orange" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Get early access</button>
     <button class="btn-outline" onclick="document.getElementById('partner-signup').scrollIntoView({behavior:'smooth'})">Partner with us</button>
   </div>
-  <div class="stats">
+  <div class="stats load-in d5">
     <div class="stat-item">
-      <div class="stat-num">50%</div>
+      <div class="stat-num" data-count-to="50" data-suffix="%">0%</div>
       <div class="stat-label">Average savings</div>
     </div>
     <div class="stat-item">
-      <div class="stat-num">0 lbs</div>
+      <div class="stat-num" data-count-to="0" data-suffix=" lbs">0 lbs</div>
       <div class="stat-label">Food wasted</div>
     </div>
     <div class="stat-item">
@@ -155,26 +217,26 @@
 </section>
 
 <section class="section" id="features">
-  <div class="section-label">Features</div>
-  <h2>Everything you need,<br>nothing you don't.</h2>
-  <p class="sub">Simple by design. No subscriptions, no hassle — just real deals on real food.</p>
+  <div class="section-label reveal">Features</div>
+  <h2 class="reveal">Everything you need,<br>nothing you don't.</h2>
+  <p class="sub reveal">Simple by design. No subscriptions, no hassle — just real deals on real food.</p>
   <div class="features-grid">
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon"><i class="ti ti-tag"></i></div>
       <h3>Daily markdowns</h3>
       <p>Restaurants post surplus food each day at discounted prices. First come, first served.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon"><i class="ti ti-map-pin"></i></div>
       <h3>Pickup only</h3>
       <p>No delivery fees. Swing by, grab your order, and go. Fast and simple.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon"><i class="ti ti-building-store"></i></div>
       <h3>Local partners</h3>
       <p>We work with Atlanta's best bakeries, cafes, and restaurants — places you already love.</p>
     </div>
-    <div class="feature-card">
+    <div class="feature-card reveal">
       <div class="feature-icon"><i class="ti ti-leaf"></i></div>
       <h3>Zero waste mission</h3>
       <p>Every order saves food from being thrown away. Eat well and do good at the same time.</p>
@@ -183,21 +245,21 @@
 </section>
 
 <section class="section" id="how">
-  <div class="section-label">How it works</div>
-  <h2>Three steps.<br>That's it.</h2>
-  <p class="sub">Markd is built to be as simple as possible for both customers and partners.</p>
+  <div class="section-label reveal">How it works</div>
+  <h2 class="reveal">Three steps.<br>That's it.</h2>
+  <p class="sub reveal">Markd is built to be as simple as possible for both customers and partners.</p>
   <div class="how-grid">
-    <div class="how-step">
+    <div class="how-step reveal">
       <div class="step-num">01</div>
       <h3>Browse today's drops</h3>
       <p>See what's available near you from local restaurants and cafes.</p>
     </div>
-    <div class="how-step">
+    <div class="how-step reveal">
       <div class="step-num">02</div>
       <h3>Claim your order</h3>
       <p>Lock in your discounted food before someone else does.</p>
     </div>
-    <div class="how-step">
+    <div class="how-step reveal">
       <div class="step-num">03</div>
       <h3>Pick it up</h3>
       <p>Head to the spot, grab your order, and enjoy. No delivery wait.</p>
@@ -206,11 +268,11 @@
 </section>
 
 <section class="section" id="signup">
-  <div class="section-label">Join Markd</div>
-  <h2>Be first in line.</h2>
-  <p class="sub">Sign up for early access as a customer or apply to become a partner.</p>
+  <div class="section-label reveal">Join Markd</div>
+  <h2 class="reveal">Be first in line.</h2>
+  <p class="sub reveal">Sign up for early access as a customer or apply to become a partner.</p>
   <div class="signup-grid">
-    <div class="signup-card featured">
+    <div class="signup-card featured reveal">
       <h3>I want deals 🔥</h3>
       <p>Get notified when Markd launches in your area and be first to claim discounted food.</p>
       <input class="input-field" id="customer-name" type="text" placeholder="Your name" />
@@ -218,7 +280,7 @@
       <button class="btn-orange" style="width:100%" onclick="handleCustomer()">Get early access</button>
       <div class="toast" id="customer-toast">You're on the list! We'll hit you when we launch. 🙌</div>
     </div>
-    <div class="signup-card" id="partner-signup">
+    <div class="signup-card reveal" id="partner-signup">
       <h3>I'm a restaurant / bakery</h3>
       <p>Join our partner network and turn unsold food into revenue instead of waste.</p>
       <input class="input-field" id="partner-name" type="text" placeholder="Business name" />
@@ -260,6 +322,46 @@
     document.getElementById('partner-name').value = '';
     document.getElementById('partner-email').value = '';
   }
+
+  // ---------- scroll-triggered reveal ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const siblings = Array.from(el.parentElement.querySelectorAll('.reveal'));
+        const idx = siblings.indexOf(el);
+        el.style.transitionDelay = (idx * 90) + 'ms';
+        el.classList.add('visible');
+        revealObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => revealObserver.observe(el));
+
+  // ---------- count-up stats ----------
+  const countEls = document.querySelectorAll('[data-count-to]');
+  const countObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-count-to'), 10);
+        const suffix = el.getAttribute('data-suffix') || '';
+        const duration = 900;
+        const start = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(eased * target) + suffix;
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target + suffix;
+        }
+        requestAnimationFrame(tick);
+        countObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  countEls.forEach(el => countObserver.observe(el));
 </script>
 
 </body>
