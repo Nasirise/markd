@@ -23,6 +23,13 @@
       0%, 100% { transform: translateY(0); }
       50%      { transform: translateY(-4px); }
     }
+    @keyframes shake {
+      10%, 90% { transform: translateX(-1px); }
+      20%, 80% { transform: translateX(2px); }
+      30%, 50%, 70% { transform: translateX(-4px); }
+      40%, 60% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.5s cubic-bezier(0.36,0.07,0.19,0.97) both; }
 
     .load-in { opacity: 0; animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) forwards; }
     .load-in.d1 { animation-delay: 0.05s; }
@@ -94,6 +101,13 @@
       margin: 0 auto 40px; line-height: 1.6;
     }
     .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .demo-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: 20px; color: #999; font-size: 14px; text-decoration: none;
+      border-bottom: 1px solid transparent; transition: color 0.2s, border-color 0.2s;
+    }
+    .demo-link i { color: #F97316; font-size: 13px; }
+    .demo-link:hover { color: #f0f0f0; border-color: #444; }
     .stats {
       display: flex; justify-content: center; gap: 48px; margin-top: 56px; flex-wrap: wrap;
     }
@@ -162,6 +176,12 @@
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .input-field:focus { border-color: #F97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.15); }
+    .input-field.error { border-color: #ef4444; }
+    .field-error {
+      display: none; color: #ef4444; font-size: 12.5px;
+      margin: -6px 0 12px; text-align: left;
+    }
+    .field-error.show { display: block; animation: fadeUp 0.3s ease forwards; }
     .toast {
       display: none; background: #F97316; color: #fff;
       padding: 12px 20px; border-radius: 8px;
@@ -171,6 +191,146 @@
     .footer {
       padding: 32px; text-align: center;
       font-size: 13px; color: #555;
+    }
+
+    /* ========== embedded showcase demo ========== */
+    #showcase { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    #sc-view-customer, #sc-view-business {
+      display: flex; flex-direction: column; align-items: center;
+      width: 100%;
+    }
+    .sc-phone { margin: 0 auto; }
+    .sc-steps { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; justify-content: center; }
+    .sc-step-dot { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #666; transition: color 0.3s; }
+    .sc-step-dot .circle {
+      width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #333;
+      display: flex; align-items: center; justify-content: center; font-size: 11px;
+      transition: all 0.3s; color: #666;
+    }
+    .sc-step-dot.active { color: #f0f0f0; }
+    .sc-step-dot.active .circle { border-color: #F97316; background: #F97316; color: #fff; }
+    .sc-step-dot.done .circle { border-color: #F97316; background: #1a0f00; color: #F97316; }
+    .sc-step-line { width: 24px; height: 1px; background: #333; }
+
+    .sc-phone {
+      width: 360px; max-width: 92vw; height: 680px; max-height: 76vh;
+      background: #0f0f0f; border: 1px solid #262626; border-radius: 40px;
+      padding: 14px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.6);
+      position: relative; overflow: hidden;
+    }
+    .sc-phone-notch {
+      position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+      width: 120px; height: 22px; background: #0a0a0a; border-radius: 0 0 14px 14px; z-index: 5;
+    }
+    .sc-screen {
+      width: 100%; height: 100%; background: #0a0a0a; border-radius: 28px;
+      overflow-y: auto; padding: 44px 18px 18px; text-align: left;
+      display: none;
+    }
+    .sc-screen.active { display: block; animation: screenIn 0.4s cubic-bezier(0.16,1,0.3,1); }
+    @keyframes screenIn { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+
+    .sc-screen-title { font-size: 20px; font-weight: 500; margin-bottom: 4px; }
+    .sc-screen-sub { font-size: 13px; color: #999; margin-bottom: 18px; }
+
+    .sc-deal-card {
+      background: #131313; border: 0.5px solid #222; border-radius: 14px;
+      padding: 14px; margin-bottom: 12px; cursor: pointer;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .sc-deal-card:hover { border-color: #F97316; transform: translateY(-2px); }
+    .sc-deal-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 6px; }
+    .sc-deal-store { font-size: 14px; font-weight: 500; }
+    .sc-deal-dist { font-size: 11px; color: #666; }
+    .sc-deal-item { font-size: 13px; color: #ccc; margin-bottom: 8px; }
+    .sc-deal-bottom { display: flex; justify-content: space-between; align-items: center; }
+    .sc-deal-price { font-size: 15px; font-weight: 500; }
+    .sc-deal-price .orig { color: #666; text-decoration: line-through; font-weight: 400; font-size: 12px; margin-right: 6px; }
+    .sc-deal-tag { background: #1a0f00; color: #F97316; font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 6px; }
+    .sc-deal-left { font-size: 11px; color: #666; margin-top: 4px; }
+
+    .sc-claim-card { background: #131313; border: 1px solid #F97316; border-radius: 16px; padding: 20px; margin-bottom: 16px; }
+    .sc-claim-store { font-size: 16px; font-weight: 500; margin-bottom: 2px; }
+    .sc-claim-item { font-size: 13px; color: #999; margin-bottom: 14px; }
+    .sc-qty-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .sc-qty-label { font-size: 13px; color: #ccc; }
+    .sc-qty-control { display: flex; align-items: center; gap: 14px; }
+    .sc-qty-btn {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid #333; background: #1a1a1a;
+      color: #f0f0f0; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.2s;
+    }
+    .sc-qty-btn:hover { border-color: #F97316; }
+    .sc-qty-num { font-size: 15px; font-weight: 500; min-width: 16px; text-align: center; }
+    .sc-total-row { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 0.5px solid #222; }
+    .sc-total-label { font-size: 13px; color: #999; }
+    .sc-total-num { font-size: 18px; font-weight: 500; color: #F97316; }
+    .sc-timer-note { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #999; margin-bottom: 16px; }
+    .sc-timer-note i { color: #F97316; }
+
+    .sc-pickup-code {
+      text-align: center; background: #131313; border: 1px dashed #F97316; border-radius: 16px;
+      padding: 24px 16px; margin-bottom: 18px;
+    }
+    .sc-pickup-code .label { font-size: 12px; color: #999; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .sc-pickup-code .code { font-size: 36px; font-weight: 600; letter-spacing: 4px; color: #F97316; }
+    .sc-info-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 0.5px solid #1a1a1a; }
+    .sc-info-row i { color: #F97316; font-size: 18px; margin-top: 2px; }
+    .sc-info-row .t { font-size: 13px; font-weight: 500; }
+    .sc-info-row .s { font-size: 12px; color: #999; margin-top: 2px; }
+
+    .sc-done-wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 60px; }
+    .sc-done-check {
+      width: 64px; height: 64px; border-radius: 50%; background: #1a0f00; border: 1.5px solid #F97316;
+      display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+      animation: popIn 0.5s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    @keyframes popIn { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .sc-done-check i { font-size: 30px; color: #F97316; }
+    .sc-done-wrap h3 { font-size: 20px; font-weight: 500; margin-bottom: 8px; }
+    .sc-done-wrap p { font-size: 13px; color: #999; margin-bottom: 24px; max-width: 240px; }
+    .sc-impact-row { display: flex; gap: 24px; margin-bottom: 28px; }
+    .sc-impact-item { text-align: center; }
+    .sc-impact-num { font-size: 20px; font-weight: 500; color: #F97316; }
+    .sc-impact-label { font-size: 11px; color: #999; margin-top: 2px; }
+
+    .sc-btn {
+      background: #F97316; color: #fff; border: none; padding: 12px 20px;
+      border-radius: 8px; font-size: 14px; font-weight: 500; width: 100%;
+      cursor: pointer; transition: background 0.2s, transform 0.15s;
+    }
+    .sc-btn:hover { background: #EA6C0A; }
+    .sc-btn:active { transform: scale(0.97); }
+    .sc-btn-ghost {
+      background: transparent; color: #999; border: none; padding: 10px;
+      font-size: 13px; width: 100%; text-align: center; cursor: pointer; margin-top: 8px;
+    }
+    .sc-btn-ghost:hover { color: #f0f0f0; }
+
+    .sc-caption { max-width: 380px; margin-top: 22px; font-size: 13px; color: #666; line-height: 1.6; }
+
+    .sc-view-toggle {
+      display: inline-flex; background: #131313; border: 0.5px solid #222;
+      border-radius: 99px; padding: 4px; margin-bottom: 32px; gap: 4px;
+    }
+    .sc-view-btn {
+      background: transparent; border: none; color: #999; font-size: 13px; font-weight: 500;
+      padding: 8px 18px; border-radius: 99px; cursor: pointer; transition: all 0.25s;
+    }
+    .sc-view-btn.active { background: #F97316; color: #fff; }
+    .sc-view-btn:not(.active):hover { color: #f0f0f0; }
+
+    .sc-field-label { display: block; font-size: 11px; color: #999; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .sc-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .sc-progress-track { width: 100%; height: 6px; background: #1a1a1a; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+    .sc-progress-fill { height: 100%; width: 0%; background: #F97316; border-radius: 99px; transition: width 0.4s cubic-bezier(0.16,1,0.3,1); }
+    .sc-demo-note { font-size: 11.5px; color: #666; text-align: center; margin-top: 12px; line-height: 1.5; }
+    .sc-demo-note a { color: #F97316; text-decoration: none; }
+    .sc-demo-note a:hover { text-decoration: underline; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sc-screen.active { animation: none; }
     }
   </style>
 </head>
@@ -186,6 +346,7 @@
     </svg>
   </div>
   <div class="nav-links">
+    <a href="#showcase">Demo</a>
     <a href="#features">Features</a>
     <a href="#how">How it works</a>
     <a href="#signup">Sign up</a>
@@ -200,6 +361,9 @@
     <button class="btn-orange" onclick="document.getElementById('signup').scrollIntoView({behavior:'smooth'})">Get early access</button>
     <button class="btn-outline" onclick="document.getElementById('partner-signup').scrollIntoView({behavior:'smooth'})">Partner with us</button>
   </div>
+  <a class="demo-link load-in d4" href="#showcase" onclick="event.preventDefault(); document.getElementById('showcase').scrollIntoView({behavior:'smooth'});">
+    <i class="ti ti-player-play-filled"></i> See how it works — try the live demo
+  </a>
   <div class="stats load-in d5">
     <div class="stat-item">
       <div class="stat-num" data-count-to="50" data-suffix="%">0%</div>
@@ -213,6 +377,318 @@
       <div class="stat-num">ATL</div>
       <div class="stat-label">Launching here first</div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="showcase">
+  <div class="section-label reveal">Live demo</div>
+  <h2 class="reveal">Try it yourself.</h2>
+  <p class="sub reveal" style="margin-left:auto; margin-right:auto;">This is the actual flow — see it from a customer's side, or from a business listing surplus food.</p>
+  <p class="reveal" style="font-size:12px; color:#666; max-width:480px; margin:0 auto 24px;">Business names shown below (Sunrise Bakehouse, Golden Crust Café, etc.) are illustrative examples for this demo — not confirmed Markd partners.</p>
+
+  <div class="sc-view-toggle reveal">
+    <button class="sc-view-btn active" id="sc-toggle-customer" onclick="scSwitchView('customer')">I'm a customer</button>
+    <button class="sc-view-btn" id="sc-toggle-business" onclick="scSwitchView('business')">I'm a business</button>
+  </div>
+
+  <div id="sc-view-customer">
+  <div class="sc-steps reveal" id="sc-steps">
+    <div class="sc-step-dot active" data-step="0"><div class="circle">1</div>Sign up</div>
+    <div class="sc-step-line"></div>
+    <div class="sc-step-dot" data-step="1"><div class="circle">2</div>Browse</div>
+    <div class="sc-step-line"></div>
+    <div class="sc-step-dot" data-step="2"><div class="circle">3</div>Claim</div>
+    <div class="sc-step-line"></div>
+    <div class="sc-step-dot" data-step="3"><div class="circle">4</div>Pickup</div>
+    <div class="sc-step-line"></div>
+    <div class="sc-step-dot" data-step="4"><div class="circle">5</div>Done</div>
+  </div>
+
+  <div class="sc-phone reveal">
+    <div class="sc-phone-notch"></div>
+
+    <!-- SCREEN 1: SIGN UP -->
+    <div class="sc-screen active" id="sc-screen-signup">
+      <div class="sc-screen-title">Join Markd</div>
+      <div class="sc-screen-sub">Sign up to see today's deals near you</div>
+
+      <label class="sc-field-label">Your name</label>
+      <input class="input-field" id="sc-cust-name" type="text" placeholder="Jordan" maxlength="60" />
+      <label class="sc-field-label">Email</label>
+      <input class="input-field" id="sc-cust-email" type="email" placeholder="jordan@email.com" maxlength="120" />
+
+      <button class="sc-btn" onclick="scCustomerSignup()">Sign up &amp; browse deals</button>
+      <div class="sc-demo-note">Demo only — this doesn't send data. Sign up for real access <a href="#signup" onclick="event.stopPropagation();">below</a>.</div>
+    </div>
+
+    <!-- SCREEN 2: BROWSE -->
+    <div class="sc-screen" id="sc-screen-browse">
+      <div class="sc-screen-title">Today's drops</div>
+      <div class="sc-screen-sub">4 deals near you · Buckhead, Atlanta</div>
+
+      <div class="sc-deal-card" onclick="scSelectDeal('Sunrise Bakehouse', 'Assorted pastry box (6ct)', 18, 8, 5)">
+        <div class="sc-deal-top">
+          <div class="sc-deal-store">Sunrise Bakehouse</div>
+          <div class="sc-deal-dist">0.4 mi</div>
+        </div>
+        <div class="sc-deal-item">Assorted pastry box (6ct)</div>
+        <div class="sc-deal-bottom">
+          <div class="sc-deal-price"><span class="orig">$18</span>$8</div>
+          <div class="sc-deal-tag">56% off</div>
+        </div>
+        <div class="sc-deal-left">5 left · pickup 5:30–6:30pm</div>
+      </div>
+
+      <div class="sc-deal-card" onclick="scSelectDeal('Golden Crust Café', 'Surprise dessert bag', 15, 6, 3)">
+        <div class="sc-deal-top">
+          <div class="sc-deal-store">Golden Crust Café</div>
+          <div class="sc-deal-dist">1.1 mi</div>
+        </div>
+        <div class="sc-deal-item">Surprise dessert bag</div>
+        <div class="sc-deal-bottom">
+          <div class="sc-deal-price"><span class="orig">$15</span>$6</div>
+          <div class="sc-deal-tag">60% off</div>
+        </div>
+        <div class="sc-deal-left">3 left · pickup 7:00–8:00pm</div>
+      </div>
+
+      <div class="sc-deal-card" onclick="scSelectDeal('Maple &amp; Rye Bakery', 'Sourdough loaf + 2 croissants', 20, 9, 4)">
+        <div class="sc-deal-top">
+          <div class="sc-deal-store">Maple &amp; Rye Bakery</div>
+          <div class="sc-deal-dist">1.8 mi</div>
+        </div>
+        <div class="sc-deal-item">Sourdough loaf + 2 croissants</div>
+        <div class="sc-deal-bottom">
+          <div class="sc-deal-price"><span class="orig">$20</span>$9</div>
+          <div class="sc-deal-tag">55% off</div>
+        </div>
+        <div class="sc-deal-left">4 left · pickup 6:00–7:00pm</div>
+      </div>
+
+      <div class="sc-deal-card" onclick="scSelectDeal(&quot;The Corner Loaf&quot;, 'Bagel dozen + spread', 16, 7, 6)">
+        <div class="sc-deal-top">
+          <div class="sc-deal-store">The Corner Loaf</div>
+          <div class="sc-deal-dist">2.3 mi</div>
+        </div>
+        <div class="sc-deal-item">Bagel dozen + spread</div>
+        <div class="sc-deal-bottom">
+          <div class="sc-deal-price"><span class="orig">$16</span>$7</div>
+          <div class="sc-deal-tag">56% off</div>
+        </div>
+        <div class="sc-deal-left">6 left · pickup 4:30–5:30pm</div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: CLAIM -->
+    <div class="sc-screen" id="sc-screen-claim">
+      <div class="sc-screen-title">Confirm your claim</div>
+      <div class="sc-screen-sub">Reserve now, pay nothing until pickup</div>
+
+      <div class="sc-claim-card">
+        <div class="sc-claim-store" id="sc-claim-store">—</div>
+        <div class="sc-claim-item" id="sc-claim-item">—</div>
+
+        <div class="sc-qty-row">
+          <div class="sc-qty-label">Quantity</div>
+          <div class="sc-qty-control">
+            <button class="sc-qty-btn" onclick="scChangeQty(-1)">−</button>
+            <div class="sc-qty-num" id="sc-qty-num">1</div>
+            <button class="sc-qty-btn" onclick="scChangeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="sc-total-row">
+          <div class="sc-total-label">Total due at pickup</div>
+          <div class="sc-total-num" id="sc-claim-total">$0</div>
+        </div>
+      </div>
+
+      <div class="sc-timer-note"><i class="ti ti-clock"></i> Your reservation holds for 15 minutes</div>
+
+      <button class="sc-btn" onclick="scGoToStep(3)">Confirm claim</button>
+      <button class="sc-btn-ghost" onclick="scGoToStep(1)">← Back to browse</button>
+    </div>
+
+    <!-- SCREEN 4: PICKUP -->
+    <div class="sc-screen" id="sc-screen-pickup">
+      <div class="sc-screen-title">Ready for pickup</div>
+      <div class="sc-screen-sub">Show this code at the counter</div>
+
+      <div class="sc-pickup-code">
+        <div class="label">Pickup code</div>
+        <div class="code" id="sc-pickup-code">MKD-482</div>
+      </div>
+
+      <div class="sc-info-row">
+        <i class="ti ti-map-pin"></i>
+        <div>
+          <div class="t" id="sc-pickup-store">Sunrise Bakehouse</div>
+          <div class="s">Pickup address shown after you claim</div>
+        </div>
+      </div>
+      <div class="sc-info-row">
+        <i class="ti ti-clock"></i>
+        <div>
+          <div class="t">Pickup window</div>
+          <div class="s" id="sc-pickup-window">5:30 – 6:30 PM today</div>
+        </div>
+      </div>
+      <div class="sc-info-row">
+        <i class="ti ti-receipt"></i>
+        <div>
+          <div class="t">Order total</div>
+          <div class="s" id="sc-pickup-total">$8.00 · pay at counter</div>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+      <button class="sc-btn" onclick="scGoToStep(4)">I've picked up my order</button>
+    </div>
+
+    <!-- SCREEN 5: DONE -->
+    <div class="sc-screen" id="sc-screen-done">
+      <div class="sc-done-wrap">
+        <div class="sc-done-check"><i class="ti ti-check"></i></div>
+        <h3>Order complete!</h3>
+        <p>Nice — you just saved food from being thrown away, and saved some cash while you were at it.</p>
+        <div class="sc-impact-row">
+          <div class="sc-impact-item">
+            <div class="sc-impact-num" id="sc-saved-amount">$10</div>
+            <div class="sc-impact-label">You saved</div>
+          </div>
+          <div class="sc-impact-item">
+            <div class="sc-impact-num">1.2 lbs</div>
+            <div class="sc-impact-label">Food rescued</div>
+          </div>
+        </div>
+        <button class="sc-btn" onclick="scRestartDemo()">Try another deal</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-caption reveal">This is a demo, not a live transaction. Real Markd users browse actual partner deals, claim in-app, and pick up in person — no delivery, no fees.</div>
+  </div>
+
+  <div id="sc-view-business" style="display:none;">
+    <div class="sc-steps" id="sc-b-steps">
+      <div class="sc-step-dot active" data-step="0"><div class="circle">1</div>Sign up</div>
+      <div class="sc-step-line"></div>
+      <div class="sc-step-dot" data-step="1"><div class="circle">2</div>List item</div>
+      <div class="sc-step-line"></div>
+      <div class="sc-step-dot" data-step="2"><div class="circle">3</div>Preview</div>
+      <div class="sc-step-line"></div>
+      <div class="sc-step-dot" data-step="3"><div class="circle">4</div>Live</div>
+    </div>
+
+    <div class="sc-phone">
+      <div class="sc-phone-notch"></div>
+
+      <!-- BUSINESS SCREEN 1: SIGN UP -->
+      <div class="sc-screen active" id="sc-b-screen-signup">
+        <div class="sc-screen-title">Partner with Markd</div>
+        <div class="sc-screen-sub">Sign up to list your first item</div>
+
+        <label class="sc-field-label">Business name</label>
+        <input class="input-field" id="sc-b-bizname" type="text" placeholder="Your bakery or restaurant" maxlength="60" />
+        <label class="sc-field-label">Contact email</label>
+        <input class="input-field" id="sc-b-bizemail" type="email" placeholder="you@business.com" maxlength="120" />
+
+        <button class="sc-btn" onclick="scBusinessSignup()">Sign up &amp; list an item</button>
+        <div class="sc-demo-note">Demo only — this doesn't send data. Apply for real <a href="#partner-signup" onclick="event.stopPropagation();">below</a>.</div>
+      </div>
+
+      <!-- BUSINESS SCREEN 2: LIST ITEM -->
+      <div class="sc-screen" id="sc-b-screen-list">
+        <div class="sc-screen-title">List surplus food</div>
+        <div class="sc-screen-sub" id="sc-b-list-sub">Fill this out in under a minute</div>
+
+        <label class="sc-field-label">Item name</label>
+        <input class="input-field" id="sc-b-name" type="text" value="Assorted pastry box (6ct)" maxlength="60" />
+
+        <label class="sc-field-label">Photo <span class="sc-future-tag">Coming soon</span></label>
+        <div class="sc-photo-upload" id="sc-photo-upload" onclick="document.getElementById('sc-b-photo-input').click()">
+          <div class="sc-photo-placeholder" id="sc-photo-placeholder">
+            <i class="ti ti-camera-plus"></i>
+            <span>Add a photo</span>
+          </div>
+          <img class="sc-photo-thumb" id="sc-photo-preview" style="display:none;" />
+          <button class="sc-photo-remove" id="sc-photo-remove" style="display:none;" onclick="event.stopPropagation(); scRemovePhoto();">×</button>
+        </div>
+        <input type="file" id="sc-b-photo-input" accept="image/*" style="display:none;" onchange="scPhotoSelected(event)" />
+        <div class="sc-demo-note" style="text-align:left; margin-top:-4px;">Photo uploads aren't live yet on Markd — try it here to see how a listing photo will look.</div>
+
+        <div class="sc-field-row">
+          <div>
+            <label class="sc-field-label">Original price</label>
+            <input class="input-field" id="sc-b-orig" type="number" min="1" max="500" value="18" />
+          </div>
+          <div>
+            <label class="sc-field-label">Your price</label>
+            <input class="input-field" id="sc-b-price" type="number" min="1" max="500" value="8" />
+          </div>
+        </div>
+
+        <div class="sc-field-row">
+          <div>
+            <label class="sc-field-label">Quantity</label>
+            <input class="input-field" id="sc-b-qty" type="number" min="1" max="50" value="5" />
+          </div>
+          <div>
+            <label class="sc-field-label">Pickup window</label>
+            <input class="input-field" id="sc-b-window" type="text" value="5:30–6:30pm" maxlength="20" />
+          </div>
+        </div>
+
+        <button class="sc-btn" onclick="scBusinessPreview()">Preview listing</button>
+        <button class="sc-btn-ghost" onclick="scBGoToStep(0)">← Back</button>
+      </div>
+
+      <!-- BUSINESS SCREEN 3: PREVIEW -->
+      <div class="sc-screen" id="sc-b-screen-preview">
+        <div class="sc-screen-title">This is what customers see</div>
+        <div class="sc-screen-sub">Exactly how it'll appear in the app</div>
+
+        <div class="sc-deal-card" style="cursor:default;">
+          <div class="sc-deal-top">
+            <div class="sc-deal-store" id="sc-b-preview-store">Your Bakery</div>
+            <div class="sc-deal-dist">0.4 mi</div>
+          </div>
+          <div class="sc-deal-item" id="sc-b-preview-name">—</div>
+          <div class="sc-deal-bottom">
+            <div class="sc-deal-price"><span class="orig" id="sc-b-preview-orig">$0</span><span id="sc-b-preview-price">$0</span></div>
+            <div class="sc-deal-tag" id="sc-b-preview-pct">0% off</div>
+          </div>
+          <div class="sc-deal-left" id="sc-b-preview-meta">— left · pickup —</div>
+        </div>
+
+        <button class="sc-btn" onclick="scBusinessPublish()">Publish listing</button>
+        <button class="sc-btn-ghost" onclick="scBGoToStep(1)">← Edit details</button>
+      </div>
+
+      <!-- BUSINESS SCREEN 4: LIVE -->
+      <div class="sc-screen" id="sc-b-screen-live">
+        <div class="sc-screen-title">You're live</div>
+        <div class="sc-screen-sub">Customers within 2 miles can see this now</div>
+
+        <div class="sc-claim-card">
+          <div class="sc-claim-store" id="sc-b-live-name">—</div>
+          <div class="sc-claim-item" id="sc-b-live-meta">—</div>
+
+          <div class="sc-total-row" style="margin-top:12px;">
+            <div class="sc-total-label">Claimed so far</div>
+            <div class="sc-total-num" id="sc-b-claimed-count">0 / 5</div>
+          </div>
+          <div class="sc-progress-track">
+            <div class="sc-progress-fill" id="sc-b-progress"></div>
+          </div>
+        </div>
+
+        <button class="sc-btn" id="sc-b-simulate-btn" onclick="scSimulateClaim()">Simulate a customer claiming</button>
+        <button class="sc-btn-ghost" onclick="scBusinessRestart()">List another item</button>
+      </div>
+    </div>
+
+    <div class="sc-caption">This is a demo of the partner dashboard. Real listings take under a minute and go live to nearby customers instantly — no commission until an order actually sells.</div>
   </div>
 </section>
 
@@ -275,17 +751,22 @@
     <div class="signup-card featured reveal">
       <h3>I want deals 🔥</h3>
       <p>Get notified when Markd launches in your area and be first to claim discounted food.</p>
-      <input class="input-field" id="customer-name" type="text" placeholder="Your name" />
-      <input class="input-field" id="customer-email" type="email" placeholder="Your email" />
-      <button class="btn-orange" style="width:100%" onclick="handleCustomer()">Get early access</button>
+      <input class="input-field" id="customer-name" type="text" placeholder="Your name" maxlength="80" autocomplete="name" />
+      <input class="input-field" id="customer-email" type="email" placeholder="Your email" maxlength="120" autocomplete="email" />
+      <!-- honeypot: hidden from real users, bots tend to fill every field -->
+      <input type="text" id="customer-hp" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" />
+      <div class="field-error" id="customer-email-error">Please enter a valid email address.</div>
+      <button class="btn-orange" style="width:100%" id="customer-submit" onclick="handleCustomer()">Get early access</button>
       <div class="toast" id="customer-toast">You're on the list! We'll hit you when we launch. 🙌</div>
     </div>
     <div class="signup-card reveal" id="partner-signup">
       <h3>I'm a restaurant / bakery</h3>
       <p>Join our partner network and turn unsold food into revenue instead of waste.</p>
-      <input class="input-field" id="partner-name" type="text" placeholder="Business name" />
-      <input class="input-field" id="partner-email" type="email" placeholder="Contact email" />
-      <button class="btn-outline" style="width:100%" onclick="handlePartner()">Apply to partner</button>
+      <input class="input-field" id="partner-name" type="text" placeholder="Business name" maxlength="100" autocomplete="organization" />
+      <input class="input-field" id="partner-email" type="email" placeholder="Contact email" maxlength="120" autocomplete="email" />
+      <input type="text" id="partner-hp" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" />
+      <div class="field-error" id="partner-email-error">Please enter a valid email address.</div>
+      <button class="btn-outline" style="width:100%" id="partner-submit" onclick="handlePartner()">Apply to partner</button>
       <div class="toast" id="partner-toast">Application received! We'll reach out within 48 hours. ✅</div>
     </div>
   </div>
@@ -296,31 +777,144 @@
 </footer>
 
 <script>
-  async function handleCustomer() {
-    const name = document.getElementById('customer-name').value.trim();
-    const email = document.getElementById('customer-email').value.trim();
-    if (!name || !email) { alert('Please fill in your name and email.'); return; }
-    await fetch('https://formspree.io/f/xykqjwzy', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email })
-    });
-    document.getElementById('customer-toast').style.display = 'block';
-    document.getElementById('customer-name').value = '';
-    document.getElementById('customer-email').value = '';
+  // ---------- security & validation ----------
+  const pageLoadTime = Date.now();
+  const MIN_FILL_TIME_MS = 1500; // real humans take at least this long to fill a form
+
+  // standard, practical email format check
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/.test(email.trim()) && email.trim().length <= 120;
   }
+
+  // catches obviously fake/placeholder addresses people type as a "joke" or to skip the form
+  const FAKE_LOCAL_PARTS = ['name', 'test', 'example', 'foo', 'bar', 'your', 'youremail', 'email', 'user', 'admin', 'asdf', 'placeholder', 'xxx', 'abc', 'fake', 'noone', 'nobody'];
+  const DISPOSABLE_DOMAINS = ['example.com', 'test.com', 'mailinator.com', 'yopmail.com', 'guerrillamail.com', 'tempmail.com', '10minutemail.com', 'throwawaymail.com', 'fakeinbox.com', 'trashmail.com'];
+
+  function isFakeEmail(email) {
+    const trimmed = email.trim().toLowerCase();
+    const [local, domain] = trimmed.split('@');
+    if (!local || !domain) return true;
+    if (DISPOSABLE_DOMAINS.includes(domain)) return true;
+    if (FAKE_LOCAL_PARTS.includes(local)) return true;
+    // repeated-character junk like "aaaaaa@..." or "111111@..."
+    if (/^(.)\1{3,}$/.test(local)) return true;
+    return false;
+  }
+
+  function sanitizeText(value) {
+    // strip angle brackets / control characters so nothing that looks like markup or
+    // header-injection sneaks into a Formspree submission
+    return value.replace(/[<>\r\n]/g, '').trim();
+  }
+
+  function isValidGmail(email) { // kept for reference; no longer used for gating
+    return /^[a-zA-Z0-9._%+-]+@gmail\.com$/i.test(email.trim());
+  }
+
+  function flagInvalidEmail(inputEl, errorEl, message) {
+    if (message) errorEl.textContent = message;
+    inputEl.classList.add('error');
+    errorEl.classList.add('show');
+    inputEl.classList.remove('shake');
+    void inputEl.offsetWidth; // restart animation
+    inputEl.classList.add('shake');
+    inputEl.focus();
+  }
+
+  function clearEmailError(inputEl, errorEl) {
+    inputEl.classList.remove('error');
+    errorEl.classList.remove('show');
+  }
+
+  // clear the error as soon as they start fixing it
+  document.getElementById('customer-email').addEventListener('input', function () {
+    clearEmailError(this, document.getElementById('customer-email-error'));
+  });
+  document.getElementById('partner-email').addEventListener('input', function () {
+    clearEmailError(this, document.getElementById('partner-email-error'));
+  });
+
+  let customerSubmitting = false;
+  let partnerSubmitting = false;
+
+  async function handleCustomer() {
+    if (customerSubmitting) return; // block double-submit
+    const nameEl = document.getElementById('customer-name');
+    const emailEl = document.getElementById('customer-email');
+    const errorEl = document.getElementById('customer-email-error');
+    const hpEl = document.getElementById('customer-hp');
+    const submitBtn = document.getElementById('customer-submit');
+
+    if (hpEl.value) return; // honeypot tripped — silently drop, bots get no feedback
+    if (Date.now() - pageLoadTime < MIN_FILL_TIME_MS) return; // filled in too fast to be human
+
+    const name = sanitizeText(nameEl.value);
+    const email = emailEl.value.trim();
+    if (!name || !email) { alert('Please fill in your name and email.'); return; }
+    if (!isValidEmail(email)) { flagInvalidEmail(emailEl, errorEl, 'Please enter a valid email address.'); return; }
+    if (isFakeEmail(email)) { flagInvalidEmail(emailEl, errorEl, "That doesn't look like a real email — please use one you can check."); return; }
+    clearEmailError(emailEl, errorEl);
+
+    customerSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.6';
+    const originalLabel = submitBtn.textContent;
+    submitBtn.textContent = 'Sending...';
+    try {
+      await fetch('https://formspree.io/f/xykqjwzy', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      });
+      document.getElementById('customer-toast').style.display = 'block';
+      nameEl.value = '';
+      emailEl.value = '';
+    } finally {
+      customerSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+      submitBtn.textContent = originalLabel;
+    }
+  }
+
   async function handlePartner() {
-    const name = document.getElementById('partner-name').value.trim();
-    const email = document.getElementById('partner-email').value.trim();
+    if (partnerSubmitting) return;
+    const nameEl = document.getElementById('partner-name');
+    const emailEl = document.getElementById('partner-email');
+    const errorEl = document.getElementById('partner-email-error');
+    const hpEl = document.getElementById('partner-hp');
+    const submitBtn = document.getElementById('partner-submit');
+
+    if (hpEl.value) return;
+    if (Date.now() - pageLoadTime < MIN_FILL_TIME_MS) return;
+
+    const name = sanitizeText(nameEl.value);
+    const email = emailEl.value.trim();
     if (!name || !email) { alert('Please fill in your business name and email.'); return; }
-    await fetch('https://formspree.io/f/xeebkgoe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email })
-    });
-    document.getElementById('partner-toast').style.display = 'block';
-    document.getElementById('partner-name').value = '';
-    document.getElementById('partner-email').value = '';
+    if (!isValidEmail(email)) { flagInvalidEmail(emailEl, errorEl, 'Please enter a valid email address.'); return; }
+    if (isFakeEmail(email)) { flagInvalidEmail(emailEl, errorEl, "That doesn't look like a real email — please use one you can check."); return; }
+    clearEmailError(emailEl, errorEl);
+
+    partnerSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.6';
+    const originalLabel = submitBtn.textContent;
+    submitBtn.textContent = 'Sending...';
+    try {
+      await fetch('https://formspree.io/f/xeebkgoe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email })
+      });
+      document.getElementById('partner-toast').style.display = 'block';
+      nameEl.value = '';
+      emailEl.value = '';
+    } finally {
+      partnerSubmitting = false;
+      submitBtn.disabled = false;
+      submitBtn.style.opacity = '1';
+      submitBtn.textContent = originalLabel;
+    }
   }
 
   // ---------- scroll-triggered reveal ----------
@@ -362,6 +956,156 @@
     });
   }, { threshold: 0.5 });
   countEls.forEach(el => countObserver.observe(el));
+
+  // ---------- embedded showcase demo ----------
+  let scCurrentStep = 0;
+  let scQty = 1;
+  let scPricePerUnit = 0;
+  let scOriginalPerUnit = 0;
+  let scCurrentStore = '';
+
+  const scScreens = ['sc-screen-signup', 'sc-screen-browse', 'sc-screen-claim', 'sc-screen-pickup', 'sc-screen-done'];
+
+  function scGoToStep(step) {
+    scScreens.forEach((id, i) => {
+      document.getElementById(id).classList.toggle('active', i === step);
+    });
+    document.querySelectorAll('#sc-steps .sc-step-dot').forEach((el, i) => {
+      el.classList.toggle('active', i === step);
+      el.classList.toggle('done', i < step);
+    });
+    scCurrentStep = step;
+
+    if (step === 3) {
+      document.getElementById('sc-pickup-store').textContent = scCurrentStore;
+      document.getElementById('sc-pickup-total').textContent = '$' + (scPricePerUnit * scQty).toFixed(2) + ' · pay at counter';
+      document.getElementById('sc-pickup-code').textContent = 'MKD-' + Math.floor(100 + Math.random() * 900);
+    }
+    if (step === 4) {
+      const saved = (scOriginalPerUnit - scPricePerUnit) * scQty;
+      document.getElementById('sc-saved-amount').textContent = '$' + saved.toFixed(0);
+    }
+  }
+
+  function scCustomerSignup() {
+    const name = document.getElementById('sc-cust-name').value.trim();
+    const email = document.getElementById('sc-cust-email').value.trim();
+    if (!name || !email) { alert('Enter a name and email to continue the demo.'); return; }
+    scGoToStep(1);
+  }
+
+  function scSelectDeal(store, item, orig, price, maxQty) {
+    scCurrentStore = store;
+    scOriginalPerUnit = orig;
+    scPricePerUnit = price;
+    scQty = 1;
+    document.getElementById('sc-claim-store').textContent = store;
+    document.getElementById('sc-claim-item').textContent = item;
+    document.getElementById('sc-qty-num').textContent = scQty;
+    document.getElementById('sc-claim-total').textContent = '$' + (scPricePerUnit * scQty).toFixed(2);
+    scGoToStep(2);
+  }
+
+  function scChangeQty(delta) {
+    const next = scQty + delta;
+    if (next < 1 || next > 5) return;
+    scQty = next;
+    document.getElementById('sc-qty-num').textContent = scQty;
+    document.getElementById('sc-claim-total').textContent = '$' + (scPricePerUnit * scQty).toFixed(2);
+  }
+
+  function scRestartDemo() {
+    scGoToStep(1);
+  }
+
+  // ---------- customer / business toggle ----------
+  function scSwitchView(view) {
+    document.getElementById('sc-view-customer').style.display = view === 'customer' ? 'block' : 'none';
+    document.getElementById('sc-view-business').style.display = view === 'business' ? 'block' : 'none';
+    document.getElementById('sc-toggle-customer').classList.toggle('active', view === 'customer');
+    document.getElementById('sc-toggle-business').classList.toggle('active', view === 'business');
+  }
+
+  // ---------- business listing demo ----------
+  let scBQty = 5;
+  let scBClaimed = 0;
+  let scBBizName = '';
+
+  const scBScreens = ['sc-b-screen-signup', 'sc-b-screen-list', 'sc-b-screen-preview', 'sc-b-screen-live'];
+
+  function scBGoToStep(step) {
+    scBScreens.forEach((id, i) => {
+      document.getElementById(id).classList.toggle('active', i === step);
+    });
+    document.querySelectorAll('#sc-b-steps .sc-step-dot').forEach((el, i) => {
+      el.classList.toggle('active', i === step);
+      el.classList.toggle('done', i < step);
+    });
+  }
+
+  function scBusinessSignup() {
+    const bizName = document.getElementById('sc-b-bizname').value.trim();
+    const bizEmail = document.getElementById('sc-b-bizemail').value.trim();
+    if (!bizName || !bizEmail) { alert('Enter a business name and email to continue the demo.'); return; }
+    scBBizName = bizName;
+    document.getElementById('sc-b-list-sub').textContent = bizName + ' · fill this out in under a minute';
+    scBGoToStep(1);
+  }
+
+  function scBusinessPreview() {
+    const name = document.getElementById('sc-b-name').value.trim() || 'Untitled item';
+    let orig = parseFloat(document.getElementById('sc-b-orig').value) || 0;
+    let price = parseFloat(document.getElementById('sc-b-price').value) || 0;
+    let qty = parseInt(document.getElementById('sc-b-qty').value, 10) || 1;
+    const window_ = document.getElementById('sc-b-window').value.trim() || 'today';
+
+    if (price > orig) { price = orig; document.getElementById('sc-b-price').value = price; }
+    if (qty < 1) { qty = 1; document.getElementById('sc-b-qty').value = qty; }
+    scBQty = qty;
+
+    const pct = orig > 0 ? Math.round((1 - price / orig) * 100) : 0;
+
+    document.getElementById('sc-b-preview-store').textContent = scBBizName || 'Your Bakery';
+    document.getElementById('sc-b-preview-name').textContent = name;
+    document.getElementById('sc-b-preview-orig').textContent = '$' + orig.toFixed(0);
+    document.getElementById('sc-b-preview-price').textContent = '$' + price.toFixed(0);
+    document.getElementById('sc-b-preview-pct').textContent = pct + '% off';
+    document.getElementById('sc-b-preview-meta').textContent = qty + ' left · pickup ' + window_;
+
+    scBGoToStep(2);
+  }
+
+  function scBusinessPublish() {
+    const name = document.getElementById('sc-b-preview-name').textContent;
+    const meta = document.getElementById('sc-b-preview-meta').textContent;
+    scBClaimed = 0;
+    document.getElementById('sc-b-live-name').textContent = name;
+    document.getElementById('sc-b-live-meta').textContent = meta;
+    document.getElementById('sc-b-claimed-count').textContent = '0 / ' + scBQty;
+    document.getElementById('sc-b-progress').style.width = '0%';
+    const btn = document.getElementById('sc-b-simulate-btn');
+    btn.disabled = false;
+    btn.textContent = 'Simulate a customer claiming';
+    btn.style.opacity = '1';
+    scBGoToStep(3);
+  }
+
+  function scSimulateClaim() {
+    if (scBClaimed >= scBQty) return;
+    scBClaimed++;
+    document.getElementById('sc-b-claimed-count').textContent = scBClaimed + ' / ' + scBQty;
+    document.getElementById('sc-b-progress').style.width = (scBClaimed / scBQty * 100) + '%';
+    if (scBClaimed >= scBQty) {
+      const btn = document.getElementById('sc-b-simulate-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sold out 🎉';
+      btn.style.opacity = '0.6';
+    }
+  }
+
+  function scBusinessRestart() {
+    scBGoToStep(1);
+  }
 </script>
 
 </body>
